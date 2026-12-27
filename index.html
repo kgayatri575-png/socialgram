@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafafa">
+  <title>SocialGram — Aapki feed</title>
+  <style>
+    :root {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #262626;
+      background: #fafafa;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    button, input { font: inherit; }
+    button { color: inherit; }
+
+    .topbar {
+      position: sticky;
+      z-index: 5;
+      top: 0;
+      height: 60px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff;
+      border-bottom: 1px solid #dbdbdb;
+    }
+
+    .logo {
+      color: #262626;
+      font-family: cursive;
+      font-size: 26px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .top-actions, .post-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .icon-button {
+      border: 0;
+      padding: 4px;
+      background: transparent;
+      cursor: pointer;
+      font-size: 23px;
+      line-height: 1;
+    }
+
+    .icon-button:focus-visible, .story:focus-visible,
+    .logo:focus-visible, .comment-form input:focus-visible,
+    .comment-form button:focus-visible {
+      outline: 2px solid #6c63ff;
+      outline-offset: 3px;
+    }
+
+    main {
+      width: min(100% - 24px, 470px);
+      margin: 20px auto 80px;
+    }
+
+    .stories {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      margin-bottom: 18px;
+      padding: 14px 12px;
+      background: #fff;
+      border: 1px solid #dbdbdb;
+      border-radius: 8px;
+      scrollbar-width: none;
+    }
+
+    .stories::-webkit-scrollbar { display: none; }
+
+    .story {
+      flex: 0 0 62px;
+      width: 62px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .story-ring {
+      display: grid;
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 5px;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
+    }
+
+    .story-ring .avatar {
+      width: 50px;
+      height: 50px;
+      border: 2px solid #fff;
+    }
+
+    .story-name {
+      display: block;
+      overflow: hidden;
+      font-size: 11px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .avatar {
+      display: grid;
+      flex: 0 0 36px;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffd194, #d191ff 55%, #7aa7ff);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .post {
+      overflow: hidden;
+      margin-bottom: 20px;
+      background: #fff;
+      border: 1px solid #dbdbdb;
+      border-radius: 8px;
+    }
+
+    .post-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+    }
+
+    .post-user { font-size: 14px; font-weight: 600; }
+    .post-location { margin-top: 2px; color: #737373; font-size: 11px; }
+    .more { margin-left: auto; }
+
+    .post-image-wrap { position: relative; }
+    .post-image {
+      display: block;
+      width: 100%;
+      max-height: 560px;
+      aspect-ratio: 1;
+      background: #eee;
+      cursor: pointer;
+    }
+
+    .heart-pop {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      color: white;
+      font-size: 88px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(.4);
+      text-shadow: 0 2px 18px #0005;
+    }
+
+    .heart-pop.show { animation: pop .75s ease-out; }
+
+    @keyframes pop {
+      25% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+      65% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(.9); }
+    }
+
+    .post-actions { padding: 10px 12px 6px; }
+    .post-actions .save { margin-left: auto; }
+    .liked { color: #ed4956; }
+    .post-content { padding: 0 12px 12px; font-size: 14px; }
+    .like-count { margin: 0 0 7px; font-weight: 600; }
+    .caption { margin: 0 0 7px; line-height: 1.45; }
+    .caption strong { margin-right: 4px; }
+    .comments { color: #737373; }
+    .comment { margin: 5px 0; color: #262626; }
+    .comment strong { margin-right: 5px; }
+
+    .comment-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #efefef;
+    }
+
+    .comment-form input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      font-size: 13px;
+    }
+
+    .comment-form button {
+      border: 0;
+      background: transparent;
+      color: #3867d6;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .comment-form button:disabled { opacity: .45; cursor: default; }
+
+    @media (max-width: 500px) {
+      .topbar { height: 54px; padding: 0 14px; }
+      .logo { font-size: 24px; }
+      main { width: 100%; margin: 12px auto 70px; }
+      .stories { margin: 0 0 12px; border-radius: 0; }
+      .post { border-right: 0; border-left: 0; border-radius: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="#" aria-label="SocialGram home">SocialGram</a>
+    <nav class="top-actions" aria-label="Main navigation">
+      <button class="icon-button" type="button" aria-label="Nayi post">＋</button>
+      <button class="icon-button" type="button" aria-label="Notifications">♡</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="stories" aria-label="Stories">
+      <button class="story" type="button" aria-label="Aapki story">
+        <span class="story-ring"><span class="avatar">A</span></span>
+        <span class="story-name">Aapki story</span>
+      </button>
+      <button class="story" type="button" aria-label="Riya ki story">
+        <span class="story-ring"><span class="avatar">R</span></span>
+        <span class="story-name">riya_sharma</span>
+      </button>
+      <button class="story" type="button" aria-label="Kabir ki story">
+        <span class="story-ring"><span class="avatar">K</span></span>
+        <span class="story-name">kabir.create</span>
+      </button>
+      <button class="story" type="button" aria-label="Meera ki story">
+        <span class="story-ring"><span class="avatar">M</span></span>
+        <span class="story-name">meera.days</span>
+      </button>
+      <button class="story" type="button" aria-label="Arjun ki story">
+        <span class="story-ring"><span class="avatar">A</span></span>
+        <span class="story-name">arjun_here</span>
+      </button>
+    </section>
+
+    <article class="post">
+      <header class="post-header">
+        <span class="avatar" aria-hidden="true">A</span>
+        <div>
+          <div class="post-user">aapka_naam</div>
+          <div class="post-location">India</div>
+        </div>
+        <button class="icon-button more" type="button" aria-label="Post ke options">···</button>
+      </header>
+
+      <div class="post-image-wrap">
+        <svg class="post-image" viewBox="0 0 700 700" role="img" aria-label="Shaam ke waqt pahadon ke peeche doobta sooraj" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#536a9f"/>
+              <stop offset=".48" stop-color="#e99a81"/>
+              <stop offset="1" stop-color="#f8c58c"/>
+            </linearGradient>
+            <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+              <stop stop-color="#bd7777"/>
+              <stop offset="1" stop-color="#394d6b"/>
+            </linearGradient>
+          </defs>
+          <rect width="700" height="700" fill="url(#sky)"/>
+          <circle cx="490" cy="290" r="75" fill="#ffe3a6" opacity=".95"/>
+          <path d="M0 390 120 250l80 100 120-170 165 210 80-95 135 125v115H0Z" fill="#48536e" opacity=".9"/>
+          <path d="m0 435 150-105 105 95 145-150 155 145 70-60 75 75v100H0Z" fill="#303d59"/>
+          <path d="M0 445q180-20 350 4t350-2v253H0Z" fill="url(#water)"/>
+          <path d="M425 455h145M450 475h105M405 496h165M465 520h88M390 548h195M430 580h115"
+            stroke="#ffd49b" stroke-linecap="round" stroke-width="5" opacity=".55"/>
+          <path d="M0 590q130-35 250 10t250-5 200 0v105H0Z" fill="#25364b"/>
+          <path d="M0 635q130-30 250 6t250-4 200 0v63H0Z" fill="#1e2c41"/>
+        </svg>
+        <span class="heart-pop" aria-hidden="true">♥</span>
+      </div>
+
+      <div class="post-actions">
+        <button class="icon-button like-button" type="button" aria-label="Like karein" aria-pressed="false">
+          <span aria-hidden="true">♡</span>
+        </button>
+        <button class="icon-button" type="button" aria-label="Comment karein">💬</button>
+        <button class="icon-button" type="button" aria-label="Post share karein">➤</button>
+        <button class="icon-button save" type="button" aria-label="Post save karein" aria-pressed="false">
+          <span aria-hidden="true">🔖</span>
+        </button>
+      </div>
+
+      <div class="post-content">
+        <p class="like-count"><span class="likes">120</span> likes</p>
+        <p class="caption"><strong>aapka_naam</strong>Meri nayi social website! 🚀</p>
+        <div class="comments" aria-live="polite"></div>
+        <form class="comment-form">
+          <input type="text" name="comment" placeholder="Comment likhein..." aria-label="Comment likhein" maxlength="280">
+          <button type="submit" disabled>Post</button>
+        </form>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    const post = document.querySelector(".post");
+    const likeButton = post.querySelector(".like-button");
+    const likeIcon = likeButton.querySelector("span");
+    const likesElement = post.querySelector(".likes");
+    const image = post.querySelector(".post-image");
+    const heartPop = post.querySelector(".heart-pop");
+    const saveButton = post.querySelector(".save");
+    const commentForm = post.querySelector(".comment-form");
+    const commentInput = commentForm.querySelector("input");
+    const comments = post.querySelector(".comments");
+    const submitButton = commentForm.querySelector("button");
+
+    function setLiked(liked) {
+      const count = Number(likesElement.textContent);
+      likeButton.setAttribute("aria-pressed", String(liked));
+      likeButton.setAttribute("aria-label", liked ? "Unlike karein" : "Like karein");
+      likeIcon.textContent = liked ? "♥" : "♡";
+      likeButton.classList.toggle("liked", liked);
+      likesElement.textContent = String(Math.max(0, count + (liked ? 1 : -1)));
+    }
+
+    likeButton.addEventListener("click", () => {
+      setLiked(likeButton.getAttribute("aria-pressed") !== "true");
+    });
+
+    image.addEventListener("dblclick", () => {
+      if (likeButton.getAttribute("aria-pressed") !== "true") setLiked(true);
+      heartPop.classList.remove("show");
+      void heartPop.offsetWidth;
+      heartPop.classList.add("show");
+    });
+
+    saveButton.addEventListener("click", () => {
+      const saved = saveButton.getAttribute("aria-pressed") !== "true";
+      saveButton.setAttribute("aria-pressed", String(saved));
+      saveButton.setAttribute("aria-label", saved ? "Post saved" : "Post save karein");
+      saveButton.querySelector("span").textContent = saved ? "▣" : "🔖";
+    });
+
+    commentInput.addEventListener("input", () => {
+      submitButton.disabled = commentInput.value.trim().length === 0;
+    });
+
+    commentForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const text = commentInput.value.trim();
+      if (!text) return;
+
+      const comment = document.createElement("p");
+      comment.className = "comment";
+      const username = document.createElement("strong");
+      username.textContent = "aapka_naam";
+      comment.append(username, document.createTextNode(text));
+      comments.append(comment);
+      commentForm.reset();
+      submitButton.disabled = true;
+      commentInput.focus();
+    });
+  </script>
+</body>
+</html>
