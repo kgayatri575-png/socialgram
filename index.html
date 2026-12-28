@@ -508,13 +508,16 @@
         "auth/email-already-in-use": "Ye email pehle se registered hai.",
         "auth/invalid-credential": "Email ya password galat hai.",
         "auth/invalid-email": "Valid email enter karein.",
+        "auth/invalid-api-key": "Firebase API key galat hai. Firebase Console ka Web config dobara check karein.",
         "auth/network-request-failed": "Internet connection ya Firebase domain access blocked hai. Internet check karein, phir retry karein.",
+        "auth/operation-not-allowed": "Firebase Console mein Email/Password sign-in enable karein.",
         "auth/too-many-requests": "Bahut saare attempts hue. Thodi der baad try karein.",
         "auth/unauthorized-domain": "Firebase Console mein authorized domain `kgayatri575-png.github.io` add karein.",
         "auth/weak-password": "Password kam se kam 6 characters ka hona chahiye.",
         "auth/user-not-found": "Is email ka account nahi mila."
       };
-      return messages[error.code] || "Authentication failed. Please try again.";
+      console.error("Firebase authentication error:", error);
+      return messages[error.code] || `Authentication failed: ${error.code || "unknown-error"}`;
     }
 
     accountButton.addEventListener("click", () => {
