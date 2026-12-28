@@ -219,6 +219,100 @@
 
     .comment-form button:disabled { opacity: .45; cursor: default; }
 
+    .auth-modal {
+      position: fixed;
+      z-index: 20;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: #0008;
+    }
+
+    .auth-modal.open { display: flex; }
+
+    .auth-card {
+      width: min(100%, 380px);
+      padding: 24px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 16px 50px #0003;
+    }
+
+    .auth-card h2 { margin: 0 0 18px; text-align: center; }
+
+    .auth-field {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .auth-field input {
+      width: 100%;
+      height: 44px;
+      padding: 0 12px;
+      border: 1px solid #dbdbdb;
+      border-radius: 6px;
+    }
+
+    .auth-submit {
+      width: 100%;
+      height: 44px;
+      border: 0;
+      border-radius: 6px;
+      background: #0095f6;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .auth-submit:disabled { opacity: .65; cursor: default; }
+
+    .auth-link, .auth-switch {
+      border: 0;
+      padding: 8px;
+      background: transparent;
+      color: #0095f6;
+      cursor: pointer;
+    }
+
+    .auth-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .auth-switch {
+      display: block;
+      width: 100%;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .auth-error {
+      min-height: 18px;
+      margin: 10px 0 0;
+      color: #d93025;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .auth-avatar {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffd194, #d191ff 55%, #7aa7ff);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
     @media (max-width: 500px) {
       .topbar { height: 54px; padding: 0 14px; }
       .logo { font-size: 24px; }
@@ -241,6 +335,9 @@
     <nav class="top-actions" aria-label="Main navigation">
       <button class="icon-button" type="button" aria-label="Nayi post">＋</button>
       <button class="icon-button" type="button" aria-label="Notifications">♡</button>
+      <button class="icon-button" id="accountButton" type="button" aria-label="Account">
+        <span aria-hidden="true">◎</span>
+      </button>
     </nav>
   </header>
 
@@ -327,7 +424,186 @@
     </article>
   </main>
 
+  <div class="auth-modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="auth-card">
+      <h2 id="authTitle">SocialGram mein login karein</h2>
+      <form id="authForm">
+        <label class="auth-field" id="nameField" hidden>
+          Naam
+          <input id="displayName" type="text" autocomplete="name" maxlength="40">
+        </label>
+        <label class="auth-field">
+          Email
+          <input id="email" type="email" autocomplete="email" required>
+        </label>
+        <label class="auth-field">
+          Password
+          <input id="password" type="password" autocomplete="current-password" minlength="6" required>
+        </label>
+        <button class="auth-submit" id="authSubmit" type="submit">Login</button>
+        <div class="auth-actions">
+          <button class="auth-link" id="resetPassword" type="button">Password bhool gaye?</button>
+          <button class="auth-link" id="closeAuth" type="button">Close</button>
+        </div>
+        <button class="auth-switch" id="authSwitch" type="button">Naya account banayein</button>
+        <p class="auth-error" id="authError" role="alert"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script>
+    if (typeof firebase !== "undefined") {
+      firebase.initializeApp({
+        apiKey: "AIzaSyDaKBMZ_IQsrEaqYf4G63LEFoOWP6XVuGY",
+        authDomain: "socialgram-d4f73.firebaseapp.com",
+        projectId: "socialgram-d4f73",
+        storageBucket: "socialgram-d4f73.firebasestorage.app",
+        messagingSenderId: "705218311442",
+        appId: "1:705218311442:web:d0edb5dbbcfa8ed2396fcb",
+        measurementId: "G-4VZKF0EHV2"
+      });
+    }
+
+    const auth = typeof firebase !== "undefined" ? firebase.auth() : null;
+    const authModal = document.getElementById("authModal");
+    const authForm = document.getElementById("authForm");
+    const authTitle = document.getElementById("authTitle");
+    const nameField = document.getElementById("nameField");
+    const displayName = document.getElementById("displayName");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const authSubmit = document.getElementById("authSubmit");
+    const authSwitch = document.getElementById("authSwitch");
+    const authError = document.getElementById("authError");
+    const accountButton = document.getElementById("accountButton");
+    let signupMode = false;
+
+    function openAuth() {
+      authError.textContent = "";
+      authModal.classList.add("open");
+      emailInput.focus();
+    }
+
+    function closeAuth() {
+      authModal.classList.remove("open");
+      authForm.reset();
+      authError.textContent = "";
+    }
+
+    function setAuthMode(signup) {
+      signupMode = signup;
+      nameField.hidden = !signup;
+      displayName.required = signup;
+      passwordInput.autocomplete = signup ? "new-password" : "current-password";
+      authTitle.textContent = signup ? "SocialGram account banayein" : "SocialGram mein login karein";
+      authSubmit.textContent = signup ? "Sign Up" : "Login";
+      authSwitch.textContent = signup ? "Pehle se account hai? Login karein" : "Naya account banayein";
+      authError.textContent = "";
+    }
+
+    function authMessage(error) {
+      const messages = {
+        "auth/email-already-in-use": "Ye email pehle se registered hai.",
+        "auth/invalid-credential": "Email ya password galat hai.",
+        "auth/invalid-email": "Valid email enter karein.",
+        "auth/too-many-requests": "Bahut saare attempts hue. Thodi der baad try karein.",
+        "auth/weak-password": "Password kam se kam 6 characters ka hona chahiye.",
+        "auth/user-not-found": "Is email ka account nahi mila."
+      };
+      return messages[error.code] || "Authentication failed. Please try again.";
+    }
+
+    accountButton.addEventListener("click", () => {
+      if (!auth) {
+        setAuthMode(false);
+        openAuth();
+        authError.textContent = "Authentication abhi load nahi hui. Internet connection aur Firebase scripts check karein.";
+        return;
+      }
+      const user = auth.currentUser;
+      if (user) {
+        if (window.confirm(`Logout ${user.email} se?`)) auth.signOut();
+      } else {
+        setAuthMode(false);
+        openAuth();
+      }
+    });
+
+    document.getElementById("closeAuth").addEventListener("click", closeAuth);
+    authModal.addEventListener("click", (event) => {
+      if (event.target === authModal) closeAuth();
+    });
+    authSwitch.addEventListener("click", () => setAuthMode(!signupMode));
+
+    document.getElementById("resetPassword").addEventListener("click", async () => {
+      if (!auth) {
+        authError.textContent = "Authentication abhi load nahi hui.";
+        return;
+      }
+      const email = emailInput.value.trim();
+      if (!email) {
+        authError.textContent = "Password reset ke liye email enter karein.";
+        return;
+      }
+      try {
+        await auth.sendPasswordResetEmail(email);
+        authError.style.color = "#188038";
+        authError.textContent = "Password reset email bhej di gayi.";
+      } catch (error) {
+        authError.style.color = "#d93025";
+        authError.textContent = authMessage(error);
+      }
+    });
+
+    authForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!auth) {
+        authError.textContent = "Authentication abhi load nahi hui.";
+        return;
+      }
+      authSubmit.disabled = true;
+      authError.style.color = "#d93025";
+      authError.textContent = "";
+      try {
+        if (signupMode) {
+          const credential = await auth.createUserWithEmailAndPassword(
+            emailInput.value.trim(),
+            passwordInput.value
+          );
+          const name = displayName.value.trim();
+          if (name) await credential.user.updateProfile({ displayName: name });
+        } else {
+          await auth.signInWithEmailAndPassword(
+            emailInput.value.trim(),
+            passwordInput.value
+          );
+        }
+        closeAuth();
+      } catch (error) {
+        authError.textContent = authMessage(error);
+      } finally {
+        authSubmit.disabled = false;
+      }
+    });
+
+    if (auth) {
+      auth.onAuthStateChanged((user) => {
+        const avatar = accountButton.querySelector("span");
+        if (user) {
+          const name = user.displayName || user.email || "U";
+          avatar.textContent = name.trim().charAt(0).toUpperCase();
+          avatar.className = "auth-avatar";
+          accountButton.setAttribute("aria-label", `Account: ${name}. Logout ke liye click karein`);
+        } else {
+          avatar.textContent = "◎";
+          avatar.className = "";
+          accountButton.setAttribute("aria-label", "Login ya signup");
+        }
+      });
+    }
+
     const post = document.querySelector(".post");
     const likeButton = post.querySelector(".like-button");
     const likeIcon = likeButton.querySelector("span");
