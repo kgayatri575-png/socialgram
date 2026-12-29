@@ -1,7 +1,7 @@
 {
   "name": "SocialGram",
   "short_name": "SocialGram",
-  "description": "SocialGram responsive social feed",
+  "description": "SocialGram par photos share karein, doston ko follow karein, stories dekhein aur short reels explore karein.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
