@@ -389,7 +389,7 @@
       left: 0;
       height: 58px;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       border-top: 1px solid #dbdbdb;
       background: #fff;
     }
@@ -682,6 +682,215 @@
       background: linear-gradient(135deg, #6d6fa3, #bc86bb 55%, #e8b58c);
     }
 
+    .messages-view {
+      width: min(100%, 470px);
+      margin: 20px auto 78px;
+    }
+
+    .inbox-list {
+      overflow: hidden;
+      border: 1px solid #dbdbdb;
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    .inbox-thread {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      gap: 10px;
+      min-height: 68px;
+      padding: 10px 12px;
+      border: 0;
+      border-bottom: 1px solid #efefef;
+      background: #fff;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .inbox-thread:last-child { border-bottom: 0; }
+    .inbox-thread strong { display: block; font-size: 14px; }
+    .inbox-thread small { color: #737373; }
+    .inbox-thread-info { flex: 1; min-width: 0; }
+    .inbox-thread-info small {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .dm-modal {
+      position: fixed;
+      z-index: 30;
+      inset: 0;
+      display: none;
+      place-items: center;
+      padding: 18px;
+      background: #0007;
+    }
+
+    .dm-modal.open { display: grid; }
+
+    .dm-card {
+      width: min(100%, 520px);
+      height: min(620px, calc(100vh - 36px));
+      overflow: hidden;
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: 0 16px 50px #0004;
+    }
+
+    .dm-header {
+      display: flex;
+      height: 58px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      border-bottom: 1px solid #dbdbdb;
+    }
+
+    .dm-header button {
+      border: 0;
+      background: transparent;
+      color: #0095f6;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .dm-body {
+      height: calc(100% - 58px);
+      display: grid;
+      grid-template-rows: 1fr auto;
+    }
+
+    .dm-messages {
+      overflow-y: auto;
+      padding: 12px;
+    }
+
+    .dm-message {
+      max-width: 78%;
+      margin: 6px 0;
+      padding: 9px 12px;
+      border-radius: 16px;
+      background: #efefef;
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    .dm-message.mine {
+      margin-left: auto;
+      background: #0095f6;
+      color: #fff;
+    }
+
+    .dm-form {
+      display: flex;
+      gap: 8px;
+      padding: 10px;
+      border-top: 1px solid #dbdbdb;
+    }
+
+    .dm-form input {
+      flex: 1;
+      min-width: 0;
+      height: 40px;
+      border: 1px solid #dbdbdb;
+      border-radius: 20px;
+      padding: 0 12px;
+      outline: 0;
+    }
+
+    .dm-form button {
+      border: 0;
+      background: transparent;
+      color: #0095f6;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .create-modal {
+      position: fixed;
+      z-index: 30;
+      inset: 0;
+      display: none;
+      place-items: center;
+      padding: 18px;
+      background: #0007;
+    }
+
+    .create-modal.open { display: grid; }
+
+    .create-card {
+      width: min(100%, 520px);
+      max-height: calc(100vh - 36px);
+      overflow-y: auto;
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: 0 16px 50px #0004;
+    }
+
+    .create-header {
+      display: flex;
+      height: 58px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      border-bottom: 1px solid #dbdbdb;
+    }
+
+    .create-header button,
+    .create-tabs button {
+      border: 0;
+      background: transparent;
+      color: #0095f6;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .create-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid #dbdbdb;
+    }
+
+    .create-tabs button {
+      height: 44px;
+      color: #737373;
+      border-right: 1px solid #efefef;
+    }
+
+    .create-tabs button:last-child { border-right: 0; }
+    .create-tabs button.active {
+      color: #262626;
+      border-bottom: 2px solid #262626;
+    }
+
+    .create-form {
+      display: grid;
+      gap: 12px;
+      padding: 16px;
+    }
+
+    .create-form input,
+    .create-form textarea {
+      width: 100%;
+      border: 1px solid #dbdbdb;
+      border-radius: 8px;
+      padding: 10px;
+    }
+
+    .create-preview {
+      display: none;
+      width: 100%;
+      max-height: 330px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #efefef;
+    }
+
+    .create-preview.visible { display: block; }
+
     @media (max-width: 500px) {
       .topbar { height: 54px; padding: 0 14px; }
       .logo { font-size: 24px; }
@@ -711,8 +920,9 @@
   <header class="topbar">
     <a class="logo" href="#" aria-label="SocialGram home">SocialGram</a>
     <nav class="top-actions" aria-label="Main navigation">
-      <button class="icon-button" type="button" aria-label="Nayi post">＋</button>
+      <button class="icon-button" id="createContentButton" type="button" aria-label="Post, reel ya story add karein">＋</button>
       <button class="icon-button" type="button" aria-label="Notifications">♡</button>
+      <button class="icon-button" id="topMessagesButton" type="button" aria-label="Direct messages">✉</button>
       <button class="icon-button" id="accountButton" type="button" aria-label="Account">
         <span aria-hidden="true">◎</span>
       </button>
@@ -726,22 +936,6 @@
       <button class="story" type="button" aria-label="Aapki story">
         <span class="story-ring"><span class="avatar">A</span></span>
         <span class="story-name">Aapki story</span>
-      </button>
-      <button class="story" type="button" aria-label="Riya ki story">
-        <span class="story-ring"><span class="avatar">R</span></span>
-        <span class="story-name">riya_sharma</span>
-      </button>
-      <button class="story" type="button" aria-label="Kabir ki story">
-        <span class="story-ring"><span class="avatar">K</span></span>
-        <span class="story-name">kabir.create</span>
-      </button>
-      <button class="story" type="button" aria-label="Meera ki story">
-        <span class="story-ring"><span class="avatar">M</span></span>
-        <span class="story-name">meera.days</span>
-      </button>
-      <button class="story" type="button" aria-label="Arjun ki story">
-        <span class="story-ring"><span class="avatar">A</span></span>
-        <span class="story-name">arjun_here</span>
       </button>
     </section>
 
@@ -809,86 +1003,14 @@
       <input id="searchInput" type="search" placeholder="Log aur posts search karein" aria-label="Search">
     </div>
     <div class="search-results" id="searchResults">
-      <div class="search-user" data-search="riya sharma riya_sharma">
-        <span class="avatar">R</span>
-        <div class="search-user-info"><strong>riya_sharma</strong><small>Riya Sharma</small></div>
-        <button class="follow-button" type="button" data-follow-user="riya_sharma" aria-pressed="false">Follow</button>
-      </div>
-      <div class="search-user" data-search="kabir kabir.create travel">
-        <span class="avatar">K</span>
-        <div class="search-user-info"><strong>kabir.create</strong><small>Kabir • Travel creator</small></div>
-        <button class="follow-button" type="button" data-follow-user="kabir.create" aria-pressed="false">Follow</button>
-      </div>
-      <div class="search-user" data-search="meera meera.days photography">
-        <span class="avatar">M</span>
-        <div class="search-user-info"><strong>meera.days</strong><small>Meera • Photography</small></div>
-        <button class="follow-button" type="button" data-follow-user="meera.days" aria-pressed="false">Follow</button>
-      </div>
-      <div class="search-user" data-search="arjun arjun_here fitness">
-        <span class="avatar">A</span>
-        <div class="search-user-info"><strong>arjun_here</strong><small>Arjun • Fitness</small></div>
-        <button class="follow-button" type="button" data-follow-user="arjun_here" aria-pressed="false">Follow</button>
+      <div class="search-empty" style="padding:20px;text-align:center;color:#737373;">
+        Login karke users ke saath search karein.
       </div>
     </div>
   </section>
 
   <section id="reelsView" class="app-view reels-view" aria-label="Reels">
-    <article class="reel-card" id="reel-kabir">
-      <div class="reel-side-actions">
-        <button class="reel-action reel-like" type="button" aria-label="Reel like karein" aria-pressed="false">
-          <span class="reel-action-icon" aria-hidden="true">♡</span><span class="reel-like-count">128</span>
-        </button>
-        <button class="reel-action reel-comment-toggle" type="button" aria-label="Reel par comment karein" aria-expanded="false" aria-controls="reel-comments-kabir">
-          <span class="reel-action-icon" aria-hidden="true">💬</span><span class="reel-comment-count">0</span>
-        </button>
-        <button class="reel-action reel-share" type="button" aria-label="Reel share karein">
-          <span class="reel-action-icon" aria-hidden="true">➤</span><span>Share</span>
-        </button>
-      </div>
-      <div class="reel-caption">
-        <div class="reel-author-row">
-          <strong>kabir.create</strong>
-          <button class="follow-button" type="button" data-follow-user="kabir.create" aria-pressed="false">Follow</button>
-        </div>
-        <span>Mountain trip ka best moment 🏔️</span>
-      </div>
-      <section class="reel-comments" id="reel-comments-kabir" aria-label="Reel comments" hidden>
-        <div class="reel-comment-list" aria-live="polite"></div>
-        <form class="reel-comment-form">
-          <input type="text" name="comment" placeholder="Comment likhein..." aria-label="Reel comment" maxlength="280">
-          <button type="submit" disabled>Post</button>
-        </form>
-      </section>
-      <p class="reel-share-status" aria-live="polite"></p>
-    </article>
-    <article class="reel-card" id="reel-meera">
-      <div class="reel-side-actions">
-        <button class="reel-action reel-like" type="button" aria-label="Reel like karein" aria-pressed="false">
-          <span class="reel-action-icon" aria-hidden="true">♡</span><span class="reel-like-count">86</span>
-        </button>
-        <button class="reel-action reel-comment-toggle" type="button" aria-label="Reel par comment karein" aria-expanded="false" aria-controls="reel-comments-meera">
-          <span class="reel-action-icon" aria-hidden="true">💬</span><span class="reel-comment-count">0</span>
-        </button>
-        <button class="reel-action reel-share" type="button" aria-label="Reel share karein">
-          <span class="reel-action-icon" aria-hidden="true">➤</span><span>Share</span>
-        </button>
-      </div>
-      <div class="reel-caption">
-        <div class="reel-author-row">
-          <strong>meera.days</strong>
-          <button class="follow-button" type="button" data-follow-user="meera.days" aria-pressed="false">Follow</button>
-        </div>
-        <span>Subah ki chai aur khoobsurat nazara ☕</span>
-      </div>
-      <section class="reel-comments" id="reel-comments-meera" aria-label="Reel comments" hidden>
-        <div class="reel-comment-list" aria-live="polite"></div>
-        <form class="reel-comment-form">
-          <input type="text" name="comment" placeholder="Comment likhein..." aria-label="Reel comment" maxlength="280">
-          <button type="submit" disabled>Post</button>
-        </form>
-      </section>
-      <p class="reel-share-status" aria-live="polite"></p>
-    </article>
+    <p style="margin:auto;color:#737373;text-align:center;">Abhi koi reel nahi hai. + se reel add karein.</p>
   </section>
 
   <section id="profileView" class="app-view profile-view" aria-label="Profile">
@@ -915,6 +1037,11 @@
     </div>
   </section>
 
+  <section id="messagesView" class="app-view messages-view" aria-label="Direct messages">
+    <h2 style="margin:0 0 12px;font-size:18px;">Messages</h2>
+    <div id="inboxList" class="inbox-list"></div>
+  </section>
+
   <nav class="bottom-nav" aria-label="App navigation">
     <button class="bottom-nav-button active" type="button" data-view="homeView" aria-current="page">
       <span aria-hidden="true">⌂</span>Home
@@ -928,7 +1055,49 @@
     <button class="bottom-nav-button" type="button" data-view="profileView">
       <span aria-hidden="true">◎</span>Profile
     </button>
+    <button class="bottom-nav-button" type="button" data-view="messagesView">
+      <span aria-hidden="true">✉</span>Messages
+    </button>
   </nav>
+
+  <div class="create-modal" id="createModal" role="dialog" aria-modal="true" aria-labelledby="createTitle">
+    <div class="create-card">
+      <div class="create-header">
+        <button id="closeCreateModal" type="button">Cancel</button>
+        <strong id="createTitle">Nayi content</strong>
+        <button id="publishContentButton" type="button">Share</button>
+      </div>
+      <div class="create-tabs" role="tablist" aria-label="Content type">
+        <button class="active" type="button" data-content-type="post" role="tab" aria-selected="true">Post</button>
+        <button type="button" data-content-type="reel" role="tab" aria-selected="false">Reel</button>
+        <button type="button" data-content-type="story" role="tab" aria-selected="false">Story</button>
+      </div>
+      <form id="createContentForm" class="create-form">
+        <input id="contentMediaInput" type="file" accept="image/*,video/*" required>
+        <img id="contentImagePreview" class="create-preview" alt="Selected media preview">
+        <video id="contentVideoPreview" class="create-preview" controls></video>
+        <textarea id="contentCaptionInput" rows="3" maxlength="220" placeholder="Caption likhein..."></textarea>
+        <input id="contentLocationInput" type="text" maxlength="80" placeholder="Location (optional)">
+      </form>
+    </div>
+  </div>
+
+  <div class="dm-modal" id="dmModal" role="dialog" aria-modal="true" aria-labelledby="dmTitle">
+    <div class="dm-card">
+      <div class="dm-header">
+        <button id="closeDmModal" type="button">Back</button>
+        <strong id="dmTitle">Messages</strong>
+        <span aria-hidden="true"></span>
+      </div>
+      <div class="dm-body">
+        <div id="dmMessages" class="dm-messages" aria-live="polite"></div>
+        <form id="dmForm" class="dm-form">
+          <input id="dmInput" type="text" maxlength="500" placeholder="Message likhein..." autocomplete="off">
+          <button type="submit">Send</button>
+        </form>
+      </div>
+    </div>
+  </div>
 
   <div class="auth-modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
     <div class="auth-card">
@@ -1165,6 +1334,7 @@
           profileAuthButton.textContent = "Login / Sign up";
           profileAuthButton.setAttribute("aria-label", "Login ya signup");
         }
+        if (typeof renderInbox === "function") renderInbox();
       });
     }
 
@@ -1183,17 +1353,312 @@
     }
 
     bottomNavButtons.forEach((button) => {
-      button.addEventListener("click", () => showAppView(button.dataset.view));
+      button.addEventListener("click", () => {
+        showAppView(button.dataset.view);
+        history.replaceState(null, "", `#${button.dataset.view}`);
+      });
+    });
+
+    const initialView = document.getElementById(location.hash.slice(1));
+    if (initialView?.classList.contains("app-view")) showAppView(initialView.id);
+
+    const dmModal = document.getElementById("dmModal");
+    const dmTitle = document.getElementById("dmTitle");
+    const dmMessages = document.getElementById("dmMessages");
+    const dmForm = document.getElementById("dmForm");
+    const dmInput = document.getElementById("dmInput");
+    const inboxList = document.getElementById("inboxList");
+    let activeDmUser = "";
+
+    const dmContacts = [];
+
+    function getDmState() {
+      try {
+        return JSON.parse(localStorage.getItem("socialgram-dms") || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveDmState(state) {
+      localStorage.setItem("socialgram-dms", JSON.stringify(state));
+    }
+
+    function currentDmName() {
+      return auth?.currentUser?.displayName || auth?.currentUser?.email || "Aap";
+    }
+
+    function renderInbox() {
+      const state = getDmState();
+      inboxList.replaceChildren();
+      if (!auth?.currentUser) {
+        const empty = document.createElement("div");
+        empty.style.cssText = "padding:20px;text-align:center;color:#737373;";
+        empty.textContent = "Direct messages ke liye login karein.";
+        inboxList.append(empty);
+        return;
+      }
+      if (!dmContacts.length) {
+        const empty = document.createElement("div");
+        empty.style.cssText = "padding:20px;text-align:center;color:#737373;";
+        empty.textContent = "Abhi koi registered conversation nahi hai.";
+        inboxList.append(empty);
+        return;
+      }
+      dmContacts.forEach((contact) => {
+        const thread = state[contact.username] || [];
+        const lastMessage = thread.length ? thread[thread.length - 1].text : "Message bhejein";
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "inbox-thread";
+        button.innerHTML = `<span class="avatar">${contact.avatar}</span>
+          <span class="inbox-thread-info"><strong>${contact.name}</strong><small>${lastMessage}</small></span>`;
+        button.addEventListener("click", () => openDm(contact));
+        inboxList.append(button);
+      });
+    }
+
+    function renderDmMessages(username) {
+      const state = getDmState();
+      const thread = state[username] || [];
+      dmMessages.replaceChildren();
+      if (!thread.length) {
+        const empty = document.createElement("p");
+        empty.style.color = "#737373";
+        empty.style.textAlign = "center";
+        empty.textContent = "Yahan apni baat shuru karein.";
+        dmMessages.append(empty);
+      }
+      thread.forEach((message) => {
+        const bubble = document.createElement("p");
+        bubble.className = `dm-message${message.mine ? " mine" : ""}`;
+        bubble.textContent = message.text;
+        dmMessages.append(bubble);
+      });
+      dmMessages.scrollTop = dmMessages.scrollHeight;
+    }
+
+    function openDm(contact) {
+      activeDmUser = contact.username;
+      dmTitle.textContent = contact.name;
+      renderDmMessages(activeDmUser);
+      dmModal.classList.add("open");
+      dmInput.focus();
+    }
+
+    document.getElementById("topMessagesButton").addEventListener("click", () => {
+      showAppView("messagesView");
+    });
+
+    document.getElementById("closeDmModal").addEventListener("click", () => {
+      dmModal.classList.remove("open");
+      activeDmUser = "";
+    });
+
+    dmModal.addEventListener("click", (event) => {
+      if (event.target === dmModal) dmModal.classList.remove("open");
+    });
+
+    dmForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const text = dmInput.value.trim();
+      if (!text || !activeDmUser) return;
+      const state = getDmState();
+      state[activeDmUser] = state[activeDmUser] || [];
+      state[activeDmUser].push({ text, mine: true, from: currentDmName(), at: Date.now() });
+      saveDmState(state);
+      dmInput.value = "";
+      renderDmMessages(activeDmUser);
+      renderInbox();
+    });
+
+    renderInbox();
+
+    const createModal = document.getElementById("createModal");
+    const createContentForm = document.getElementById("createContentForm");
+    const contentMediaInput = document.getElementById("contentMediaInput");
+    const contentImagePreview = document.getElementById("contentImagePreview");
+    const contentVideoPreview = document.getElementById("contentVideoPreview");
+    const contentCaptionInput = document.getElementById("contentCaptionInput");
+    const contentLocationInput = document.getElementById("contentLocationInput");
+    let selectedContentType = "post";
+    let selectedMediaUrl = "";
+
+    function openCreateModal() {
+      createModal.classList.add("open");
+    }
+
+    function closeCreateModal() {
+      createModal.classList.remove("open");
+      createContentForm.reset();
+      contentImagePreview.classList.remove("visible");
+      contentVideoPreview.classList.remove("visible");
+      contentImagePreview.removeAttribute("src");
+      contentVideoPreview.removeAttribute("src");
+      if (selectedMediaUrl) URL.revokeObjectURL(selectedMediaUrl);
+      selectedMediaUrl = "";
+    }
+
+    document.getElementById("createContentButton").addEventListener("click", openCreateModal);
+    document.getElementById("closeCreateModal").addEventListener("click", closeCreateModal);
+    createModal.addEventListener("click", (event) => {
+      if (event.target === createModal) closeCreateModal();
+    });
+
+    document.querySelectorAll("[data-content-type]").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        selectedContentType = tab.dataset.contentType;
+        document.querySelectorAll("[data-content-type]").forEach((item) => {
+          const active = item === tab;
+          item.classList.toggle("active", active);
+          item.setAttribute("aria-selected", String(active));
+        });
+      });
+    });
+
+    contentMediaInput.addEventListener("change", () => {
+      const file = contentMediaInput.files[0];
+      if (!file) return;
+      if (selectedMediaUrl) URL.revokeObjectURL(selectedMediaUrl);
+      selectedMediaUrl = URL.createObjectURL(file);
+      if (file.type.startsWith("image/")) {
+        contentImagePreview.src = selectedMediaUrl;
+        contentImagePreview.classList.add("visible");
+        contentVideoPreview.classList.remove("visible");
+        contentVideoPreview.removeAttribute("src");
+      } else {
+        contentVideoPreview.src = selectedMediaUrl;
+        contentVideoPreview.classList.add("visible");
+        contentImagePreview.classList.remove("visible");
+        contentImagePreview.removeAttribute("src");
+      }
+    });
+
+    function createMediaElement(file, className) {
+      if (file.type.startsWith("video/")) {
+        const video = document.createElement("video");
+        video.src = selectedMediaUrl;
+        video.className = className;
+        video.controls = true;
+        video.playsInline = true;
+        return video;
+      }
+      const image = document.createElement("img");
+      image.src = selectedMediaUrl;
+      image.className = className;
+      image.alt = contentCaptionInput.value.trim() || "New SocialGram content";
+      return image;
+    }
+
+    document.getElementById("publishContentButton").addEventListener("click", () => {
+      const file = contentMediaInput.files[0];
+      if (!file) {
+        contentMediaInput.focus();
+        return;
+      }
+      const name = auth?.currentUser?.displayName || auth?.currentUser?.email || "Aapka naam";
+      const caption = contentCaptionInput.value.trim();
+      const location = contentLocationInput.value.trim();
+
+      if (selectedContentType === "story") {
+        const stories = document.querySelector(".stories");
+        const story = document.createElement("button");
+        story.type = "button";
+        story.className = "story";
+        story.setAttribute("aria-label", "Aapki nayi story");
+        const ring = document.createElement("span");
+        ring.className = "story-ring";
+        const avatar = document.createElement("span");
+        avatar.className = "avatar";
+        avatar.textContent = name.trim().charAt(0).toUpperCase();
+        ring.append(avatar);
+        const label = document.createElement("span");
+        label.className = "story-name";
+        label.textContent = "Aapki story";
+        story.append(ring, label);
+        stories.prepend(story);
+      } else if (selectedContentType === "reel") {
+        const reel = document.createElement("article");
+        reel.className = "reel-card";
+        reel.id = `reel-${Date.now()}`;
+        reel.style.background = "#111";
+        const media = createMediaElement(file, "reel-created-media");
+        media.style.cssText = "width:100%;height:100%;object-fit:cover;";
+        const captionBox = document.createElement("div");
+        captionBox.className = "reel-caption";
+        const author = document.createElement("strong");
+        author.textContent = name;
+        const text = document.createElement("span");
+        text.textContent = caption || "Naya SocialGram reel";
+        captionBox.append(author, text);
+        reel.append(media, captionBox);
+        document.getElementById("reelsView").prepend(reel);
+        showAppView("reelsView");
+      } else {
+        const originalPost = document.querySelector(".post");
+        const post = originalPost.cloneNode(true);
+        post.querySelector(".post-user").textContent = name;
+        post.querySelector(".post-location").textContent = location || "SocialGram";
+        post.querySelector(".post-content .caption").textContent = "";
+        const strong = document.createElement("strong");
+        strong.textContent = name;
+        post.querySelector(".post-content .caption").append(strong, document.createTextNode(caption || "Nayi post"));
+        const imageWrap = post.querySelector(".post-image-wrap");
+        imageWrap.querySelector(".post-image")?.remove();
+        const media = createMediaElement(file, "post-image");
+        imageWrap.prepend(media);
+        document.getElementById("homeView").prepend(post);
+        showAppView("homeView");
+      }
+      closeCreateModal();
     });
 
     const searchInput = document.getElementById("searchInput");
-    const searchUsers = document.querySelectorAll(".search-user");
+    const searchResults = document.getElementById("searchResults");
+    function renderRealSearch(query) {
+      searchResults.replaceChildren();
+      const user = auth?.currentUser;
+      if (!user) {
+        const empty = document.createElement("div");
+        empty.className = "search-empty";
+        empty.style.cssText = "padding:20px;text-align:center;color:#737373;";
+        empty.textContent = "Users search karne ke liye login karein.";
+        searchResults.append(empty);
+        return;
+      }
+      const name = user.displayName || user.email || "User";
+      const haystack = `${name} ${user.email || ""}`.toLowerCase();
+      if (!query || !haystack.includes(query)) {
+        const empty = document.createElement("div");
+        empty.className = "search-empty";
+        empty.style.cssText = "padding:20px;text-align:center;color:#737373;";
+        empty.textContent = query ? "Koi real account nahi mila." : "Apna account neeche dekhein.";
+        searchResults.append(empty);
+        return;
+      }
+      const row = document.createElement("div");
+      row.className = "search-user";
+      row.dataset.search = haystack;
+      const avatar = document.createElement("span");
+      avatar.className = "avatar";
+      avatar.textContent = name.trim().charAt(0).toUpperCase();
+      const info = document.createElement("div");
+      info.className = "search-user-info";
+      const strong = document.createElement("strong");
+      strong.textContent = name;
+      const small = document.createElement("small");
+      small.textContent = user.email || "Registered account";
+      info.append(strong, small);
+      row.append(avatar, info);
+      searchResults.append(row);
+    }
+
     searchInput.addEventListener("input", () => {
-      const query = searchInput.value.trim().toLowerCase();
-      searchUsers.forEach((user) => {
-        user.hidden = !user.dataset.search.includes(query);
-      });
+      renderRealSearch(searchInput.value.trim().toLowerCase());
     });
+    if (auth) {
+      auth.onAuthStateChanged(() => renderRealSearch(searchInput.value.trim().toLowerCase()));
+    }
 
     const followedUsers = new Set();
     document.querySelectorAll("[data-follow-user]").forEach((button) => {
